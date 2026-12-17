@@ -142,7 +142,8 @@ button { font: inherit; color: inherit; }
     color: var(--text); font-weight: 600; font-size: 17px; letter-spacing: -0.02em;
 }
 .nav-brand:hover { text-decoration: none; }
-.nav-brand img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; }
+.nav-brand .wordmark { height: 22px; width: auto; display: block; }
+@media (prefers-color-scheme: dark) { .nav-brand .wordmark { filter: invert(1) hue-rotate(180deg); } }
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links a { color: var(--text); font-size: 14px; opacity: 0.8; transition: opacity 0.2s; }
 .nav-links a:hover { opacity: 1; text-decoration: none; }
