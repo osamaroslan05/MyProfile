@@ -138,6 +138,40 @@
     }
     if (isBirthday(now)) $('calNote').textContent = '🎉 Happy Birthday, sayang! 🎉';
 
+    /* ---------------- Staggered gallery (masonry) ----------------
+       Fills columns top-to-bottom like a scrapbook, using each photo's
+       width/height so the layout is ready before the photos load. */
+    var gallery = $('gallery');
+    var figs = Array.prototype.slice.call(gallery.querySelectorAll('.polaroid'));
+    var lastCols = 0;
+    function figHeight(f) {
+        var im = f.querySelector('img');
+        var w = +im.getAttribute('width') || im.naturalWidth || 1;
+        var h = +im.getAttribute('height') || im.naturalHeight || 1;
+        return h / w + 0.18; // photo + caption strip
+    }
+    function layoutGallery() {
+        var n = window.innerWidth <= 600 ? 2 : 3;
+        if (n === lastCols) return;
+        lastCols = n;
+        gallery.classList.add('masonry');
+        gallery.innerHTML = '';
+        var cols = [];
+        for (var c = 0; c < n; c++) { var col = document.createElement('div'); col.className = 'g-col'; gallery.appendChild(col); cols.push(col); }
+        var total = figs.reduce(function (sum, f) { return sum + figHeight(f); }, 0);
+        var target = total / n, ci = 0, acc = 0;
+        figs.forEach(function (f, i) {
+            var hgt = figHeight(f);
+            var left = figs.length - i;
+            // move to next column once this one is "full", keeping at least one photo per column
+            if (ci < n - 1 && acc > 0 && (acc + hgt / 2 > target || left <= n - 1 - ci)) { ci++; acc = 0; }
+            cols[ci].appendChild(f);
+            acc += hgt;
+        });
+    }
+    layoutGallery();
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(layoutGallery, 150); });
+
     /* ---------------- Letters ---------------- */
     document.querySelectorAll('.letter').forEach(function (letter) {
         function toggle() {
