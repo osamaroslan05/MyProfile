@@ -2,140 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>For Neesha 💛</title>
 <!-- Personal page: ask search engines not to list it -->
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fffaf0">
 
 <link rel="icon" href="assets/favicon.png" type="image/png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="css/neesha.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/neesha.css?v=2">
 </head>
 <body>
 
-<!-- ============================================
-     TOP NAVIGATION HEADER
-     ============================================ -->
+<!-- ================= NAV ================= -->
 <header class="site-nav" id="siteNav">
     <div class="nav-wrap">
-        <a href="#top" class="nav-brand">
+        <a href="#top" class="nav-brand" aria-label="Back to top">
             <span class="nav-brand-icon">💛</span>
             <span class="nav-brand-text">For Neesha</span>
         </a>
-
-        <nav class="nav-menu" id="navMenu">
+        <nav class="nav-menu" aria-label="Sections">
             <a href="#about" class="nav-item">About Her</a>
             <a href="#story" class="nav-item">Our Story</a>
             <a href="#memories" class="nav-item">Memories</a>
             <a href="#letters" class="nav-item">Letters</a>
             <a href="#birthday" class="nav-item">Birthday</a>
         </nav>
-
         <div class="nav-actions">
             <a href="index.html" class="nav-back">← Portfolio</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+                <span></span><span></span><span></span>
             </button>
         </div>
     </div>
-
-    <div class="nav-mobile" id="navMobile">
-        <a href="#about">About Her</a>
-        <a href="#story">Our Story</a>
-        <a href="#memories">Memories</a>
-        <a href="#letters">Letters</a>
-        <a href="#birthday">Birthday</a>
-        <a href="index.html" class="nav-mobile-back">← Back to Portfolio</a>
-    </div>
 </header>
+<nav class="nav-mobile" id="navMobile" aria-label="Sections">
+    <a href="#about">About Her</a>
+    <a href="#story">Our Story</a>
+    <a href="#memories">Memories</a>
+    <a href="#letters">Letters</a>
+    <a href="#birthday">Birthday</a>
+    <a href="index.html" class="nav-mobile-back">← Back to Portfolio</a>
+</nav>
 
-<!-- Floating hearts background -->
 <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
 
-<!-- ============================================
-     AUDIO PLAYER (MP3 PLAYLIST)
-     ============================================ -->
-<audio id="bgMusic" preload="auto" autoplay></audio>
-
-<!-- ============================================
-     PLAYLIST PANEL
-     ============================================ -->
-<div class="playlist-panel" id="playlistPanel">
-    <div class="playlist-head">
-        <span>Our Playlist 💛</span>
-        <button class="playlist-close" id="playlistClose" aria-label="Close playlist">&times;</button>
-    </div>
-    <ul class="playlist-list" id="playlistList"></ul>
-</div>
-
-<!-- ============================================
-     MUSIC CONTROLS
-     ============================================ -->
-<div class="music-cluster">
-    <div class="music-top-row">
-        <button class="music-mini" id="shuffleBtn" aria-label="Toggle shuffle" title="Shuffle">
-            <span>🔀</span>
-        </button>
-        <button class="music-mini" id="playlistBtn" aria-label="Open playlist" title="Playlist">
-            <span>☰</span>
-        </button>
-    </div>
-
-    <div class="music-row">
-        <button class="music-side" id="prevBtn" aria-label="Previous song" title="Previous">
-            <span>⏮</span>
-        </button>
-
-        <button class="music-btn" id="musicBtn" aria-label="Play our song" disabled>
-            <span class="music-icon">🎵</span>
-        </button>
-
-        <button class="music-side" id="nextBtn" aria-label="Next song" title="Next">
-            <span>⏭</span>
-        </button>
-    </div>
-</div>
-
-<!-- Now Playing Toast -->
-<div class="now-playing-toast" id="nowPlayingToast"></div>
-
-<!-- ============================================
-     HERO
-     ============================================ -->
+<!-- ================= HERO ================= -->
+<main>
 <section class="hero" id="top">
     <div class="hero-inner">
-        <span class="hero-eyebrow">A little place on the internet, just for you</span>
+        <span class="hero-eyebrow reveal">A little place on the internet, just for you</span>
 
-        <h1 class="hero-name">Nur Khaizatul Neesha</h1>
-        <p class="hero-sub">binti Kamarudin</p>
-
-        <div class="hero-photo">
-            <img src="assets/neesha.jpg"
-                 alt="Nur Khaizatul Neesha"
-                 onerror="this.src='https://images.unsplash.com/photo-1518623489648-a173ef7824f3?auto=format&fit=crop&w=800&q=80'">
+        <div class="hero-photo-wrap reveal">
+            <button class="hero-photo" id="heroPhoto" aria-label="Enlarge photo of Neesha">
+                <img src="assets/neesha.jpg" alt="Nur Khaizatul Neesha">
+            </button>
         </div>
 
-        <p class="hero-quote">
+        <h1 class="hero-name reveal">Nur Khaizatul Neesha</h1>
+        <p class="hero-sub reveal">binti Kamarudin</p>
+
+        <p class="hero-quote reveal">
             "My favorite color is yellow because it reminds me of you — warm, bright, and impossible to ignore."
         </p>
 
-        <div class="hero-cta">
+        <p class="together reveal">Together for <strong id="heroDays">—</strong> days &amp; counting 💛</p>
+
+        <div class="hero-cta reveal">
             <a href="#story" class="btn btn-primary">Our Story ↓</a>
             <a href="#letters" class="btn btn-ghost">Letters for You 💌</a>
         </div>
     </div>
 </section>
 
-<!-- ============================================
-     ABOUT HER
-     ============================================ -->
+<!-- ================= ABOUT HER ================= -->
 <section id="about" class="section">
     <div class="container">
         <header class="section-head reveal">
@@ -178,7 +121,7 @@
                 <div class="fact-card">
                     <span class="fact-icon">💍</span>
                     <p class="fact-label">Status</p>
-                    <p class="fact-value">My Fiancée</p>
+                    <p class="fact-value" id="statusValue">My Fiancée</p>
                 </div>
                 <div class="fact-card">
                     <span class="fact-icon">📅</span>
@@ -190,9 +133,7 @@
     </div>
 </section>
 
-<!-- ============================================
-     LOVE STORY / TIMELINE
-     ============================================ -->
+<!-- ================= OUR STORY ================= -->
 <section id="story" class="section section-warm">
     <div class="container">
         <header class="section-head reveal">
@@ -201,48 +142,50 @@
         </header>
 
         <ol class="timeline">
-            <li class="tl-item reveal">
+            <li class="tl-item reveal" data-date="2023-08-16">
                 <div class="tl-marker">💬</div>
                 <span class="tl-date">16 August 2023</span>
                 <h3 class="tl-title">The day our first chat began</h3>
                 <p class="tl-text">
                     A WhatsApp group created by our dear friend Tasnim — just a tiny thread at first, but it ended up being the beginning of everything. I had no idea how much that little group would change my life.
                 </p>
+                <p class="tl-ago"></p>
             </li>
 
-            <li class="tl-item reveal">
+            <li class="tl-item reveal" data-date="2023-11-19">
                 <div class="tl-marker">💞</div>
                 <span class="tl-date">19 November 2023</span>
                 <h3 class="tl-title">The day we confessed</h3>
                 <p class="tl-text">
                     The world got a little softer that day. We stopped pretending and started choosing each other — and I've never looked back once.
                 </p>
+                <p class="tl-ago"></p>
             </li>
 
-            <li class="tl-item reveal">
+            <li class="tl-item reveal" data-date="2026-01-01">
                 <div class="tl-marker">💍</div>
                 <span class="tl-date">1 January 2026</span>
                 <h3 class="tl-title">The day we got engaged</h3>
                 <p class="tl-text">
                     A brand new year, and a brand new promise. You said yes — and suddenly every future I'd ever imagined had your name written all over it.
                 </p>
+                <p class="tl-ago"></p>
             </li>
 
-            <li class="tl-item upcoming reveal">
+            <li class="tl-item upcoming reveal" id="weddingItem" data-date="2026-10-09">
                 <div class="tl-marker">👩🏻‍❤️‍👨🏻</div>
-                <span class="tl-date">9 October 2026 <span class="tl-badge">Coming soon</span></span>
-                <h3 class="tl-title">The day we become husband &amp; wife</h3>
-                <p class="tl-text">
+                <span class="tl-date">9 October 2026 <span class="tl-badge" id="weddingBadge">Coming soon</span></span>
+                <h3 class="tl-title" id="weddingTitle">The day we become husband &amp; wife</h3>
+                <p class="tl-text" id="weddingText">
                     The chapter we've been writing towards our whole lives. I can't wait to call you my wife — and to keep choosing you, every single day after.
                 </p>
+                <p class="tl-ago"></p>
             </li>
         </ol>
     </div>
 </section>
 
-<!-- ============================================
-     MEMORIES / GALLERY
-     ============================================ -->
+<!-- ================= MEMORIES ================= -->
 <section id="memories" class="section">
     <div class="container">
         <header class="section-head reveal">
@@ -250,73 +193,37 @@
             <h2>A little gallery of <em>us</em>.</h2>
         </header>
 
-        <div class="gallery-grid">
-
-            <div class="polaroid reveal" data-caption="the day we met">
-                <div class="polaroid-photo">
-                    <img loading="lazy" decoding="async" src="assets/neesha-1.jpg" alt="Us - memory 1"
-                         onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80'">
-                </div>
-                <p class="polaroid-caption">the day we met</p>
-            </div>
-
-            <div class="polaroid reveal" data-caption="coffee dates ☕">
-                <div class="polaroid-photo">
-                    <img loading="lazy" decoding="async" src="assets/neesha-2.JPG" alt="Us - memory 2"
-                         onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80'">
-                </div>
-                <p class="polaroid-caption">coffee dates ☕</p>
-            </div>
-
-            <div class="polaroid reveal" data-caption="our first trip">
-                <div class="polaroid-photo">
-                    <img loading="lazy" decoding="async" src="assets/neesha-3.jpg" alt="Us - memory 3">
-                </div>
-                <p class="polaroid-caption">our first trip</p>
-            </div>
-
-            <div class="polaroid reveal" data-caption="just us 🤍">
-                <div class="polaroid-photo">
-                    <img loading="lazy" decoding="async" src="assets/neesha-4.jpg" alt="Us - memory 4">
-                </div>
-                <p class="polaroid-caption">just us 🤍</p>
-            </div>
-
-            <div class="polaroid reveal" data-caption="enjoy the moments">
-                <div class="polaroid-photo">
-                    <img loading="lazy" decoding="async" src="assets/neesha-5.jpg" alt="Us - memory 5">
-                </div>
-                <p class="polaroid-caption">enjoy the moments</p>
-            </div>
-
-            <div class="polaroid reveal" data-caption="forever with you 💛">
-                <div class="polaroid-photo">
-                    <img loading="lazy" decoding="async" src="assets/neesha-6.jpg" alt="Us - memory 6">
-                </div>
-                <p class="polaroid-caption">forever with you 💛</p>
-            </div>
-
-            <div class="polaroid reveal" data-caption="forever with you 💛">
-                <div class="polaroid-photo">
-                    <img loading="lazy" decoding="async" src="assets/neesha-6.jpg" alt="Us - memory 6">
-                </div>
-                <p class="polaroid-caption">forever with you 💛</p>
-            </div>
-
-            <div class="polaroid reveal" data-caption="forever with you 💛">
-                <div class="polaroid-photo">
-                    <img loading="lazy" decoding="async" src="assets/neesha-6.jpg" alt="Us - memory 6">
-                </div>
-                <p class="polaroid-caption">forever with you 💛</p>
-            </div>
-
+        <div class="gallery-grid" id="gallery">
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: the day we met">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-1.jpg" alt="Us - memory 1"></div>
+                <figcaption class="polaroid-caption">the day we met</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: coffee dates">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-2.JPG" alt="Us - memory 2"></div>
+                <figcaption class="polaroid-caption">coffee dates ☕</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: our first trip">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-3.jpg" alt="Us - memory 3"></div>
+                <figcaption class="polaroid-caption">our first trip</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: just us">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-4.jpg" alt="Us - memory 4"></div>
+                <figcaption class="polaroid-caption">just us 🤍</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: enjoy the moments">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-5.jpg" alt="Us - memory 5"></div>
+                <figcaption class="polaroid-caption">enjoy the moments</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: forever with you">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-6.jpg" alt="Us - memory 6"></div>
+                <figcaption class="polaroid-caption">forever with you 💛</figcaption>
+            </figure>
+            <!-- To add more memories, copy one <figure> block above and change the image + caption. -->
         </div>
     </div>
 </section>
 
-<!-- ============================================
-     LOVE LETTERS
-     ============================================ -->
+<!-- ================= LETTERS ================= -->
 <section id="letters" class="section section-warm">
     <div class="container">
         <header class="section-head reveal">
@@ -325,56 +232,42 @@
         </header>
 
         <div class="letters-grid">
-
-            <article class="letter reveal" tabindex="0">
+            <article class="letter reveal" tabindex="0" role="button" aria-expanded="false">
                 <div class="wax-seal">💛</div>
                 <h3>The first time I knew</h3>
                 <p class="letter-hint">Tap to open</p>
-                <div class="letter-body">
-                    <p>
-                        I don't remember the exact second it happened. But somewhere between our conversations and your laugh, I stopped seeing you as someone I liked — and started seeing you as someone I couldn't imagine my life without.
-                    </p>
+                <div class="letter-body"><div>
+                    <p>I don't remember the exact second it happened. But somewhere between our conversations and your laugh, I stopped seeing you as someone I liked — and started seeing you as someone I couldn't imagine my life without.</p>
                     <p class="letter-signature">— always yours</p>
-                </div>
+                </div></div>
             </article>
 
-            <article class="letter reveal" tabindex="0">
+            <article class="letter reveal" tabindex="0" role="button" aria-expanded="false">
                 <div class="wax-seal">🌻</div>
                 <h3>Why I love you</h3>
                 <p class="letter-hint">Tap to open</p>
-                <div class="letter-body">
-                    <p>
-                        I love you for the way you care — for the small things you do without being asked, for how you always know when something is wrong, and for how safe you make me feel just by being yourself.
-                    </p>
-                    <p>
-                        I love you for your strength. For your softness. For every version of you I've been lucky enough to watch grow.
-                    </p>
+                <div class="letter-body"><div>
+                    <p>I love you for the way you care — for the small things you do without being asked, for how you always know when something is wrong, and for how safe you make me feel just by being yourself.</p>
+                    <p>I love you for your strength. For your softness. For every version of you I've been lucky enough to watch grow.</p>
                     <p class="letter-signature">— your forever</p>
-                </div>
+                </div></div>
             </article>
 
-            <article class="letter reveal" tabindex="0">
+            <article class="letter reveal" tabindex="0" role="button" aria-expanded="false">
                 <div class="wax-seal">💍</div>
                 <h3>Our forever</h3>
                 <p class="letter-hint">Tap to open</p>
-                <div class="letter-body">
-                    <p>
-                        One day I'll look back at this little corner of the internet and smile — because by then we'll have built a whole life together. A home. Mornings. Inside jokes. All of it.
-                    </p>
-                    <p>
-                        Until then, and every day after — I choose you. Fully, quietly, and without hesitation.
-                    </p>
+                <div class="letter-body"><div>
+                    <p>One day I'll look back at this little corner of the internet and smile — because by then we'll have built a whole life together. A home. Mornings. Inside jokes. All of it.</p>
+                    <p>Until then, and every day after — I choose you. Fully, quietly, and without hesitation.</p>
                     <p class="letter-signature">— yours, always</p>
-                </div>
+                </div></div>
             </article>
-
         </div>
     </div>
 </section>
 
-<!-- ============================================
-     BIRTHDAY
-     ============================================ -->
+<!-- ================= MILESTONES + BIRTHDAY ================= -->
 <section id="birthday" class="section">
     <div class="container">
         <header class="section-head reveal">
@@ -382,551 +275,93 @@
             <h2>Counting down to <em>your</em> day.</h2>
         </header>
 
-        <div class="birthday-wrap">
-            <div class="countdown-card reveal">
-                <p class="countdown-title">Until your next birthday 🎂</p>
-                <p class="countdown-sub">July 2 — the day the world got a little brighter</p>
+        <div class="milestones">
+            <div class="ms-card reveal">
+                <span class="ms-icon">💬</span>
+                <div><span class="ms-num" id="msTogether">—</span><span class="ms-label">days since our first chat</span></div>
+            </div>
+            <div class="ms-card reveal">
+                <span class="ms-icon">💍</span>
+                <div><span class="ms-num" id="msEngaged">—</span><span class="ms-label">days since you said yes</span></div>
+            </div>
+            <div class="ms-card reveal">
+                <span class="ms-icon">👩🏻‍❤️‍👨🏻</span>
+                <div><span class="ms-num" id="msWedding">—</span><span class="ms-label" id="msWeddingLabel">days until we say “I do”</span></div>
+            </div>
+        </div>
 
+        <div class="birthday-wrap">
+            <div class="countdown-card reveal" id="countdownCard">
+                <p class="countdown-title">Until your next birthday 🎂</p>
+                <p class="countdown-sub" id="countdownSub">July 2 — the day the world got a little brighter</p>
                 <div class="countdown-grid">
-                    <div class="cd-cell">
-                        <span class="cd-num" id="cdDays">--</span>
-                        <span class="cd-label">Days</span>
-                    </div>
-                    <div class="cd-cell">
-                        <span class="cd-num" id="cdHours">--</span>
-                        <span class="cd-label">Hours</span>
-                    </div>
-                    <div class="cd-cell">
-                        <span class="cd-num" id="cdMins">--</span>
-                        <span class="cd-label">Minutes</span>
-                    </div>
-                    <div class="cd-cell">
-                        <span class="cd-num" id="cdSecs">--</span>
-                        <span class="cd-label">Seconds</span>
-                    </div>
+                    <div class="cd-cell"><span class="cd-num" id="cdDays">--</span><span class="cd-label">Days</span></div>
+                    <div class="cd-cell"><span class="cd-num" id="cdHours">--</span><span class="cd-label">Hours</span></div>
+                    <div class="cd-cell"><span class="cd-num" id="cdMins">--</span><span class="cd-label">Minutes</span></div>
+                    <div class="cd-cell"><span class="cd-num" id="cdSecs">--</span><span class="cd-label">Seconds</span></div>
                 </div>
+                <p class="bday-today">Happy Birthday, sayang! 🎉</p>
             </div>
 
             <div class="calendar-card reveal">
                 <p class="cal-title">July 2001</p>
-                <div class="cal-grid" id="calGrid"><!-- Filled by JS --></div>
+                <div class="cal-grid" id="calGrid"></div>
                 <p class="cal-note" id="calNote">the best day 💛</p>
             </div>
         </div>
     </div>
 </section>
+</main>
 
-<!-- ============================================
-     FOOTER
-     ============================================ -->
 <footer class="footer">
     <p class="footer-script">For you, Neesha.</p>
     <p>Made with <span class="footer-heart">❤️</span> and a lot of yellow.</p>
 </footer>
 
-<!-- ============================================
-     IMAGE LIGHTBOX (Memories only)
-     ============================================ -->
+<!-- ================= MUSIC PLAYER ================= -->
+<audio id="bgMusic" preload="metadata"></audio>
+
+<div class="playlist-panel" id="playlistPanel" role="dialog" aria-label="Our playlist">
+    <div class="playlist-head">
+        <span>Our Playlist 💛</span>
+        <button class="playlist-close" id="playlistClose" aria-label="Close playlist">&times;</button>
+    </div>
+    <ul class="playlist-list" id="playlistList"></ul>
+</div>
+
+<div class="player" id="player" aria-label="Music player">
+    <div class="player-art" aria-hidden="true">🎵</div>
+    <div class="player-info">
+        <p class="player-title" id="playerTitle">Our First Song 💛</p>
+        <p class="player-sub" id="playerSub">Tap play for our song</p>
+        <div class="player-bar" id="playerBar" aria-hidden="true"><span id="playerProgress"></span></div>
+    </div>
+    <div class="player-controls">
+        <button class="pbtn" id="prevBtn" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button class="pbtn play" id="musicBtn" aria-label="Play music">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button class="pbtn" id="nextBtn" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+        <button class="pbtn" id="shuffleBtn" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button>
+        <button class="pbtn" id="playlistBtn" aria-label="Open playlist" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 10h12v2H3zm0-4h12v2H3zm0 8h8v2H3zm10 0v6l5-3z"/></svg></button>
+    </div>
+</div>
+
+<div class="now-playing-toast" id="nowPlayingToast" role="status" aria-live="polite"></div>
+
+<!-- ================= LIGHTBOX ================= -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" aria-hidden="true">
+    <span class="lightbox-count" id="lightboxCount"></span>
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
     <div class="lightbox-stage">
         <img class="lightbox-img" id="lightboxImg" src="" alt="">
         <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">›</button>
 </div>
 
-<!-- ============================================
-     PAGE SCRIPT
-     ============================================ -->
-<script>
-(function () {
-    'use strict';
-
-    /* =========================================================
-       0. NAV
-       ========================================================= */
-    const siteNav = document.getElementById('siteNav');
-    const navToggle = document.getElementById('navToggle');
-    const navMobile = document.getElementById('navMobile');
-
-    function handleNavScroll() {
-        if (window.scrollY > 40) siteNav.classList.add('scrolled');
-        else siteNav.classList.remove('scrolled');
-    }
-    window.addEventListener('scroll', handleNavScroll, { passive: true });
-    handleNavScroll();
-
-    navToggle.addEventListener('click', function () {
-        navMobile.classList.toggle('open');
-        navToggle.classList.toggle('open');
-    });
-
-    navMobile.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-            navMobile.classList.remove('open');
-            navToggle.classList.remove('open');
-        });
-    });
-
-    const navItems = document.querySelectorAll('.nav-item');
-    const sections = ['about', 'story', 'memories', 'letters', 'birthday']
-        .map(function (id) { return document.getElementById(id); })
-        .filter(Boolean);
-
-    if ('IntersectionObserver' in window) {
-        const navObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    const id = entry.target.id;
-                    navItems.forEach(function (item) {
-                        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
-                    });
-                }
-            });
-        }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-        sections.forEach(function (s) { navObserver.observe(s); });
-    }
-
-    /* =========================================================
-       1. FLOATING HEARTS BACKGROUND
-       ========================================================= */
-    const heartsBg = document.getElementById('heartsBg');
-    const heartGlyphs = ['💛', '🌻', '💖', '✨', '🤍', '🌼'];
-    const HEART_COUNT = window.innerWidth < 520 ? 12 : 20;
-
-    for (let i = 0; i < HEART_COUNT; i++) {
-        const h = document.createElement('span');
-        h.className = 'heart-float';
-        h.textContent = heartGlyphs[Math.floor(Math.random() * heartGlyphs.length)];
-        h.style.left = Math.random() * 100 + '%';
-        h.style.fontSize = (14 + Math.random() * 16) + 'px';
-        h.style.animationDuration = (10 + Math.random() * 10) + 's';
-        h.style.animationDelay = (-Math.random() * 15) + 's';
-        heartsBg.appendChild(h);
-    }
-
-    /* =========================================================
-       2. BACKGROUND MUSIC — MP3 PLAYLIST
-       ========================================================= */
-    const playlist = [
-        { src: 'assets/our-song.mp3',    title: 'Our First Song 💛' },
-        { src: 'assets/our-song-2.mp3',  title: 'Our Second Song 🌻' },
-        { src: 'assets/our-song-3.mp3',  title: 'Our Third Song ✨' }
-    ];
-
-    const music = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const shuffleBtn = document.getElementById('shuffleBtn');
-    const playlistBtn = document.getElementById('playlistBtn');
-    const playlistPanel = document.getElementById('playlistPanel');
-    const playlistList = document.getElementById('playlistList');
-    const playlistClose = document.getElementById('playlistClose');
-    const toast = document.getElementById('nowPlayingToast');
-
-    let trackIndex = 0;
-    let isPlaying = false;
-    let buttonEnabled = false;
-    let metadataReady = false;
-    let shuffleOn = false;
-    let lastToastedIndex = -1;
-
-    music.volume = 0.55;
-
-    function currentTrack() { return playlist[trackIndex]; }
-
-    function setPlaying(state) {
-        isPlaying = state;
-        musicBtn.classList.toggle('playing', isPlaying);
-        musicBtn.setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music');
-    }
-
-    let toastTimer = null;
-    function showToast(text) {
-        toast.textContent = text;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-            toast.classList.remove('show');
-        }, 3200);
-    }
-
-    function updateActiveItem() {
-        playlistList.querySelectorAll('li').forEach(function (li) {
-            li.classList.toggle('active', parseInt(li.dataset.index, 10) === trackIndex);
-        });
-    }
-
-    function tryPlay() {
-        const p = music.play();
-        if (p && typeof p.catch === 'function') {
-            p.catch(function (err) {
-                console.log('Autoplay blocked:', err.name);
-            });
-        }
-    }
-
-    function loadTrack(index, autoPlay) {
-        if (!playlist.length) return;
-        trackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
-
-        metadataReady = false;
-        const track = currentTrack();
-        music.src = track.src;
-        music.load();
-
-        if (autoPlay) {
-            const onCanPlay = function () {
-                music.removeEventListener('canplay', onCanPlay);
-                tryPlay();
-            };
-            music.addEventListener('canplay', onCanPlay);
-        }
-        updateActiveItem();
-    }
-
-    function nextTrack() {
-        if (shuffleOn && playlist.length > 1) {
-            let newIndex;
-            do {
-                newIndex = Math.floor(Math.random() * playlist.length);
-            } while (newIndex === trackIndex);
-            loadTrack(newIndex, true);
-        } else {
-            loadTrack(trackIndex + 1, true);
-        }
-    }
-
-    function prevTrack() {
-        if (music.currentTime > 3) {
-            music.currentTime = 0;
-            if (!isPlaying) tryPlay();
-        } else {
-            loadTrack(trackIndex - 1, true);
-        }
-    }
-
-    function renderPlaylist() {
-        playlistList.innerHTML = '';
-        playlist.forEach(function (track, i) {
-            const li = document.createElement('li');
-            li.dataset.index = i;
-            const num = document.createElement('span');
-            num.className = 'pl-num';
-            num.textContent = (i + 1);
-            const name = document.createElement('span');
-            name.className = 'pl-title';
-            name.textContent = track.title;
-            li.appendChild(num);
-            li.appendChild(name);
-            li.addEventListener('click', function () {
-                loadTrack(i, true);
-                playlistPanel.classList.remove('open');
-            });
-            playlistList.appendChild(li);
-        });
-        updateActiveItem();
-    }
-    renderPlaylist();
-
-    musicBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (!buttonEnabled) return;
-        if (isPlaying) music.pause();
-        else tryPlay();
-    });
-
-    prevBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (!buttonEnabled) return;
-        prevTrack();
-    });
-
-    nextBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (!buttonEnabled) return;
-        nextTrack();
-    });
-
-    shuffleBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        shuffleOn = !shuffleOn;
-        shuffleBtn.classList.toggle('active', shuffleOn);
-        showToast(shuffleOn ? '🔀 Shuffle on' : 'Shuffle off');
-    });
-
-    playlistBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        playlistPanel.classList.toggle('open');
-    });
-
-    playlistClose.addEventListener('click', function (e) {
-        e.stopPropagation();
-        playlistPanel.classList.remove('open');
-    });
-
-    document.addEventListener('click', function (e) {
-        if (!playlistPanel.contains(e.target) && !playlistBtn.contains(e.target)) {
-            playlistPanel.classList.remove('open');
-        }
-    });
-
-    music.addEventListener('play', function () {
-        setPlaying(true);
-        if (trackIndex !== lastToastedIndex) {
-            lastToastedIndex = trackIndex;
-            showToast('♪ ' + currentTrack().title);
-        }
-    });
-
-    music.addEventListener('pause', function () { setPlaying(false); });
-
-    music.addEventListener('ended', function () {
-        lastToastedIndex = -1;
-        nextTrack();
-    });
-
-    music.addEventListener('canplaythrough', function () {
-        metadataReady = true;
-        if (!buttonEnabled) {
-            buttonEnabled = true;
-            musicBtn.disabled = false;
-        }
-        if (!isPlaying && trackIndex === 0 && !music._autoTried) {
-            music._autoTried = true;
-            tryPlay();
-        }
-    });
-
-    music.addEventListener('loadedmetadata', function () {
-        metadataReady = true;
-        if (!buttonEnabled) {
-            buttonEnabled = true;
-            musicBtn.disabled = false;
-        }
-    });
-
-    music.addEventListener('error', function () {
-        console.warn('Could not load track:', currentTrack() && currentTrack().src);
-        if (playlist.length === 1) {
-            musicBtn.disabled = true;
-            musicBtn.style.opacity = '0.5';
-            musicBtn.style.cursor = 'not-allowed';
-            showToast('Audio missing 😢');
-        } else {
-            nextTrack();
-        }
-    });
-
-    setTimeout(function () {
-        if (!buttonEnabled) {
-            buttonEnabled = true;
-            musicBtn.disabled = false;
-        }
-    }, 3000);
-
-    loadTrack(0, true);
-
-    function startOnFirstInteraction() {
-        if (!isPlaying && buttonEnabled) {
-            tryPlay();
-        }
-        document.removeEventListener('click', startOnFirstInteraction);
-        document.removeEventListener('touchstart', startOnFirstInteraction);
-        document.removeEventListener('keydown', startOnFirstInteraction);
-        document.removeEventListener('scroll', startOnFirstInteraction);
-        window.removeEventListener('wheel', startOnFirstInteraction);
-    }
-
-    document.addEventListener('click', startOnFirstInteraction);
-    document.addEventListener('touchstart', startOnFirstInteraction);
-    document.addEventListener('keydown', startOnFirstInteraction);
-    document.addEventListener('scroll', startOnFirstInteraction, { passive: true });
-    window.addEventListener('wheel', startOnFirstInteraction);
-
-    /* =========================================================
-       3. LOVE LETTERS — TOGGLE
-       ========================================================= */
-    document.querySelectorAll('.letter').forEach(function (letter) {
-        function toggle() { letter.classList.toggle('open'); }
-        letter.addEventListener('click', toggle);
-        letter.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggle();
-            }
-        });
-    });
-
-    /* =========================================================
-       4. BIRTHDAY COUNTDOWN
-       ========================================================= */
-    function getNextBirthday() {
-        const now = new Date();
-        const year = now.getFullYear();
-        let next = new Date(year, 6, 2, 0, 0, 0, 0);
-        if (next.getTime() <= now.getTime()) {
-            next = new Date(year + 1, 6, 2, 0, 0, 0, 0);
-        }
-        return next;
-    }
-
-    const cdDays = document.getElementById('cdDays');
-    const cdHours = document.getElementById('cdHours');
-    const cdMins = document.getElementById('cdMins');
-    const cdSecs = document.getElementById('cdSecs');
-
-    function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
-    function updateCountdown() {
-        const now = new Date();
-        const target = getNextBirthday();
-        let diff = Math.max(0, target - now);
-
-        const days  = Math.floor(diff / 86400000); diff -= days * 86400000;
-        const hours = Math.floor(diff / 3600000);  diff -= hours * 3600000;
-        const mins  = Math.floor(diff / 60000);    diff -= mins * 60000;
-        const secs  = Math.floor(diff / 1000);
-
-        cdDays.textContent  = pad(days);
-        cdHours.textContent = pad(hours);
-        cdMins.textContent  = pad(mins);
-        cdSecs.textContent  = pad(secs);
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    /* =========================================================
-       5. MINI CALENDAR — JULY 2001
-       ========================================================= */
-    const calGrid = document.getElementById('calGrid');
-    const calNote = document.getElementById('calNote');
-    const heads = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-    heads.forEach(function (d) {
-        const el = document.createElement('div');
-        el.className = 'cal-head';
-        el.textContent = d;
-        calGrid.appendChild(el);
-    });
-
-    const startDay = 0;
-    const daysInMonth = 31;
-    for (let i = 0; i < startDay; i++) calGrid.appendChild(document.createElement('div'));
-    for (let d = 1; d <= daysInMonth; d++) {
-        const el = document.createElement('div');
-        el.textContent = d;
-        if (d === 2) {
-            el.classList.add('cal-day-highlight');
-            el.title = "Neesha's Birthday 🎂";
-        }
-        calGrid.appendChild(el);
-    }
-
-    const today = new Date();
-    if (today.getMonth() === 6 && today.getDate() === 2) {
-        calNote.textContent = "🎉 Happy Birthday, sayang! 🎉";
-    }
-
-    /* =========================================================
-       5b. IMAGE LIGHTBOX — MEMORIES (POLAROIDS) ONLY
-       ========================================================= */
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    const lightboxClose = document.getElementById('lightboxClose');
-
-    function openLightbox(src, alt, caption) {
-        lightboxImg.src = src;
-        lightboxImg.alt = alt || '';
-        lightboxCaption.textContent = caption || '';
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-        lightbox.classList.remove('open');
-        lightbox.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        setTimeout(function () {
-            if (!lightbox.classList.contains('open')) {
-                lightboxImg.src = '';
-                lightboxCaption.textContent = '';
-            }
-        }, 350);
-    }
-
-    // Attach only to memory polaroids
-    document.querySelectorAll('#memories .polaroid').forEach(function (card) {
-        const img = card.querySelector('.polaroid-photo img');
-        const captionEl = card.querySelector('.polaroid-caption');
-        if (!img) return;
-
-        card.addEventListener('click', function () {
-            openLightbox(
-                img.currentSrc || img.src,
-                img.alt,
-                captionEl ? captionEl.textContent.trim() : ''
-            );
-        });
-
-        // Keyboard accessibility
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', 'Enlarge photo');
-        card.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openLightbox(
-                    img.currentSrc || img.src,
-                    img.alt,
-                    captionEl ? captionEl.textContent.trim() : ''
-                );
-            }
-        });
-    });
-
-    if (lightboxClose) {
-        lightboxClose.addEventListener('click', function (e) {
-            e.stopPropagation();
-            closeLightbox();
-        });
-    }
-
-    if (lightbox) {
-        lightbox.addEventListener('click', function (e) {
-            if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) {
-                closeLightbox();
-            }
-        });
-    }
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
-            closeLightbox();
-        }
-    });
-
-    /* =========================================================
-       6. SCROLL REVEAL
-       ========================================================= */
-    const reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    io.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        reveals.forEach(function (el) { io.observe(el); });
-    } else {
-        reveals.forEach(function (el) { el.classList.add('visible'); });
-    }
-
-})();
-</script>
+<script src="js/neesha.js?v=2"></script>
 </body>
 </html>
