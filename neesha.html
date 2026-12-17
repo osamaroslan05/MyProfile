@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For Neesha 💛</title>
+<!-- Personal page: ask search engines not to list it -->
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fffaf0">
+
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/neesha.css?v=2">
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="site-nav" id="siteNav">
+    <div class="nav-wrap">
+        <a href="#top" class="nav-brand" aria-label="Back to top">
+            <span class="nav-brand-icon">💛</span>
+            <span class="nav-brand-text">For Neesha</span>
+        </a>
+        <nav class="nav-menu" aria-label="Sections">
+            <a href="#about" class="nav-item">About Her</a>
+            <a href="#story" class="nav-item">Our Story</a>
+            <a href="#memories" class="nav-item">Memories</a>
+            <a href="#letters" class="nav-item">Letters</a>
+            <a href="#birthday" class="nav-item">Birthday</a>
+        </nav>
+        <div class="nav-actions">
+            <a href="index.html" class="nav-back">← Portfolio</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+<nav class="nav-mobile" id="navMobile" aria-label="Sections">
+    <a href="#about">About Her</a>
+    <a href="#story">Our Story</a>
+    <a href="#memories">Memories</a>
+    <a href="#letters">Letters</a>
+    <a href="#birthday">Birthday</a>
+    <a href="index.html" class="nav-mobile-back">← Back to Portfolio</a>
+</nav>
+
+<div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<main>
+<section class="hero" id="top">
+    <div class="hero-inner">
+        <span class="hero-eyebrow reveal">A little place on the internet, just for you</span>
+
+        <div class="hero-photo-wrap reveal">
+            <button class="hero-photo" id="heroPhoto" aria-label="Enlarge photo of Neesha">
+                <img src="assets/neesha.jpg" alt="Nur Khaizatul Neesha">
+            </button>
+        </div>
+
+        <h1 class="hero-name reveal">Nur Khaizatul Neesha</h1>
+        <p class="hero-sub reveal">binti Kamarudin</p>
+
+        <p class="hero-quote reveal">
+            "My favorite color is yellow because it reminds me of you — warm, bright, and impossible to ignore."
+        </p>
+
+        <p class="together reveal">Together for <strong id="heroDays">—</strong> days &amp; counting 💛</p>
+
+        <div class="hero-cta reveal">
+            <a href="#story" class="btn btn-primary">Our Story ↓</a>
+            <a href="#letters" class="btn btn-ghost">Letters for You 💌</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT HER ================= -->
+<section id="about" class="section">
+    <div class="container">
+        <header class="section-head reveal">
+            <span class="tag">About Her</span>
+            <h2>All the little things that make you, <em>you</em>.</h2>
+        </header>
+
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p class="lead">
+                    If sunshine had a name and a heartbeat, it would be yours. You are the yellow in my grey days — warm, gentle, and full of life.
+                </p>
+                <p>
+                    From the way you laugh at the smallest things, to how you always know what to say when I'm quiet — you have this quiet magic that makes everything around you softer.
+                </p>
+                <p>
+                    You're kind without trying, patient without being asked, and so, so strong in ways you don't even notice. You make me want to be a better man — not because you ask, but because you inspire.
+                </p>
+
+                <ul class="qualities">
+                    <li><span>💛</span><span>Your smile — the kind that could light up an entire room.</span></li>
+                    <li><span>🌻</span><span>The way you care so deeply about everyone around you.</span></li>
+                    <li><span>✨</span><span>How you make ordinary days feel like something out of a storybook.</span></li>
+                    <li><span>🤍</span><span>Your patience with me, even when I don't deserve it.</span></li>
+                    <li><span>🌸</span><span>The way your laugh is my favorite sound in the whole world.</span></li>
+                </ul>
+            </div>
+
+            <div class="about-facts reveal">
+                <div class="fact-card">
+                    <span class="fact-icon">🎂</span>
+                    <p class="fact-label">Birthday</p>
+                    <p class="fact-value">July 2, 2001</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-icon">💛</span>
+                    <p class="fact-label">Favorite Color</p>
+                    <p class="fact-value">Yellow</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-icon">💍</span>
+                    <p class="fact-label">Status</p>
+                    <p class="fact-value" id="statusValue">My Fiancée</p>
+                </div>
+                <div class="fact-card">
+                    <span class="fact-icon">📅</span>
+                    <p class="fact-label">Together Since</p>
+                    <p class="fact-value">Aug 16, 2023</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= OUR STORY ================= -->
+<section id="story" class="section section-warm">
+    <div class="container">
+        <header class="section-head reveal">
+            <span class="tag">Our Love Story</span>
+            <h2>The dates that changed <em>everything</em>.</h2>
+        </header>
+
+        <ol class="timeline">
+            <li class="tl-item reveal" data-date="2023-08-16">
+                <div class="tl-marker">💬</div>
+                <span class="tl-date">16 August 2023</span>
+                <h3 class="tl-title">The day our first chat began</h3>
+                <p class="tl-text">
+                    A WhatsApp group created by our dear friend Tasnim — just a tiny thread at first, but it ended up being the beginning of everything. I had no idea how much that little group would change my life.
+                </p>
+                <p class="tl-ago"></p>
+            </li>
+
+            <li class="tl-item reveal" data-date="2023-11-19">
+                <div class="tl-marker">💞</div>
+                <span class="tl-date">19 November 2023</span>
+                <h3 class="tl-title">The day we confessed</h3>
+                <p class="tl-text">
+                    The world got a little softer that day. We stopped pretending and started choosing each other — and I've never looked back once.
+                </p>
+                <p class="tl-ago"></p>
+            </li>
+
+            <li class="tl-item reveal" data-date="2026-01-01">
+                <div class="tl-marker">💍</div>
+                <span class="tl-date">1 January 2026</span>
+                <h3 class="tl-title">The day we got engaged</h3>
+                <p class="tl-text">
+                    A brand new year, and a brand new promise. You said yes — and suddenly every future I'd ever imagined had your name written all over it.
+                </p>
+                <p class="tl-ago"></p>
+            </li>
+
+            <li class="tl-item upcoming reveal" id="weddingItem" data-date="2026-10-09">
+                <div class="tl-marker">👩🏻‍❤️‍👨🏻</div>
+                <span class="tl-date">9 October 2026 <span class="tl-badge" id="weddingBadge">Coming soon</span></span>
+                <h3 class="tl-title" id="weddingTitle">The day we become husband &amp; wife</h3>
+                <p class="tl-text" id="weddingText">
+                    The chapter we've been writing towards our whole lives. I can't wait to call you my wife — and to keep choosing you, every single day after.
+                </p>
+                <p class="tl-ago"></p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ================= MEMORIES ================= -->
+<section id="memories" class="section">
+    <div class="container">
+        <header class="section-head reveal">
+            <span class="tag">Our Memories</span>
+            <h2>A little gallery of <em>us</em>.</h2>
+        </header>
+
+        <div class="gallery-grid" id="gallery">
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: the day we met">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-1.jpg" alt="Us - memory 1"></div>
+                <figcaption class="polaroid-caption">the day we met</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: coffee dates">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-2.JPG" alt="Us - memory 2"></div>
+                <figcaption class="polaroid-caption">coffee dates ☕</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: our first trip">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-3.jpg" alt="Us - memory 3"></div>
+                <figcaption class="polaroid-caption">our first trip</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: just us">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-4.jpg" alt="Us - memory 4"></div>
+                <figcaption class="polaroid-caption">just us 🤍</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: enjoy the moments">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-5.jpg" alt="Us - memory 5"></div>
+                <figcaption class="polaroid-caption">enjoy the moments</figcaption>
+            </figure>
+            <figure class="polaroid reveal" tabindex="0" role="button" aria-label="Open photo: forever with you">
+                <div class="polaroid-photo"><img loading="lazy" decoding="async" src="assets/neesha-6.jpg" alt="Us - memory 6"></div>
+                <figcaption class="polaroid-caption">forever with you 💛</figcaption>
+            </figure>
+            <!-- To add more memories, copy one <figure> block above and change the image + caption. -->
+        </div>
+    </div>
+</section>
+
+<!-- ================= LETTERS ================= -->
+<section id="letters" class="section section-warm">
+    <div class="container">
+        <header class="section-head reveal">
+            <span class="tag">Letters For You</span>
+            <h2>Little notes I never knew how to say out loud.</h2>
+        </header>
+
+        <div class="letters-grid">
+            <article class="letter reveal" tabindex="0" role="button" aria-expanded="false">
+                <div class="wax-seal">💛</div>
+                <h3>The first time I knew</h3>
+                <p class="letter-hint">Tap to open</p>
+                <div class="letter-body"><div>
+                    <p>I don't remember the exact second it happened. But somewhere between our conversations and your laugh, I stopped seeing you as someone I liked — and started seeing you as someone I couldn't imagine my life without.</p>
+                    <p class="letter-signature">— always yours</p>
+                </div></div>
+            </article>
+
+            <article class="letter reveal" tabindex="0" role="button" aria-expanded="false">
+                <div class="wax-seal">🌻</div>
+                <h3>Why I love you</h3>
+                <p class="letter-hint">Tap to open</p>
+                <div class="letter-body"><div>
+                    <p>I love you for the way you care — for the small things you do without being asked, for how you always know when something is wrong, and for how safe you make me feel just by being yourself.</p>
+                    <p>I love you for your strength. For your softness. For every version of you I've been lucky enough to watch grow.</p>
+                    <p class="letter-signature">— your forever</p>
+                </div></div>
+            </article>
+
+            <article class="letter reveal" tabindex="0" role="button" aria-expanded="false">
+                <div class="wax-seal">💍</div>
+                <h3>Our forever</h3>
+                <p class="letter-hint">Tap to open</p>
+                <div class="letter-body"><div>
+                    <p>One day I'll look back at this little corner of the internet and smile — because by then we'll have built a whole life together. A home. Mornings. Inside jokes. All of it.</p>
+                    <p>Until then, and every day after — I choose you. Fully, quietly, and without hesitation.</p>
+                    <p class="letter-signature">— yours, always</p>
+                </div></div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ================= MILESTONES + BIRTHDAY ================= -->
+<section id="birthday" class="section">
+    <div class="container">
+        <header class="section-head reveal">
+            <span class="tag">Happy Birthday</span>
+            <h2>Counting down to <em>your</em> day.</h2>
+        </header>
+
+        <div class="milestones">
+            <div class="ms-card reveal">
+                <span class="ms-icon">💬</span>
+                <div><span class="ms-num" id="msTogether">—</span><span class="ms-label">days since our first chat</span></div>
+            </div>
+            <div class="ms-card reveal">
+                <span class="ms-icon">💍</span>
+                <div><span class="ms-num" id="msEngaged">—</span><span class="ms-label">days since you said yes</span></div>
+            </div>
+            <div class="ms-card reveal">
+                <span class="ms-icon">👩🏻‍❤️‍👨🏻</span>
+                <div><span class="ms-num" id="msWedding">—</span><span class="ms-label" id="msWeddingLabel">days until we say “I do”</span></div>
+            </div>
+        </div>
+
+        <div class="birthday-wrap">
+            <div class="countdown-card reveal" id="countdownCard">
+                <p class="countdown-title">Until your next birthday 🎂</p>
+                <p class="countdown-sub" id="countdownSub">July 2 — the day the world got a little brighter</p>
+                <div class="countdown-grid">
+                    <div class="cd-cell"><span class="cd-num" id="cdDays">--</span><span class="cd-label">Days</span></div>
+                    <div class="cd-cell"><span class="cd-num" id="cdHours">--</span><span class="cd-label">Hours</span></div>
+                    <div class="cd-cell"><span class="cd-num" id="cdMins">--</span><span class="cd-label">Minutes</span></div>
+                    <div class="cd-cell"><span class="cd-num" id="cdSecs">--</span><span class="cd-label">Seconds</span></div>
+                </div>
+                <p class="bday-today">Happy Birthday, sayang! 🎉</p>
+            </div>
+
+            <div class="calendar-card reveal">
+                <p class="cal-title">July 2001</p>
+                <div class="cal-grid" id="calGrid"></div>
+                <p class="cal-note" id="calNote">the best day 💛</p>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <p class="footer-script">For you, Neesha.</p>
+    <p>Made with <span class="footer-heart">❤️</span> and a lot of yellow.</p>
+</footer>
+
+<!-- ================= MUSIC PLAYER ================= -->
+<audio id="bgMusic" preload="metadata"></audio>
+
+<div class="playlist-panel" id="playlistPanel" role="dialog" aria-label="Our playlist">
+    <div class="playlist-head">
+        <span>Our Playlist 💛</span>
+        <button class="playlist-close" id="playlistClose" aria-label="Close playlist">&times;</button>
+    </div>
+    <ul class="playlist-list" id="playlistList"></ul>
+</div>
+
+<div class="player" id="player" aria-label="Music player">
+    <div class="player-art" aria-hidden="true">🎵</div>
+    <div class="player-info">
+        <p class="player-title" id="playerTitle">Our First Song 💛</p>
+        <p class="player-sub" id="playerSub">Tap play for our song</p>
+        <div class="player-bar" id="playerBar" aria-hidden="true"><span id="playerProgress"></span></div>
+    </div>
+    <div class="player-controls">
+        <button class="pbtn" id="prevBtn" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button class="pbtn play" id="musicBtn" aria-label="Play music">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button class="pbtn" id="nextBtn" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+        <button class="pbtn" id="shuffleBtn" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg></button>
+        <button class="pbtn" id="playlistBtn" aria-label="Open playlist" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 10h12v2H3zm0-4h12v2H3zm0 8h8v2H3zm10 0v6l5-3z"/></svg></button>
+    </div>
+</div>
+
+<div class="now-playing-toast" id="nowPlayingToast" role="status" aria-live="polite"></div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged photo" aria-hidden="true">
+    <span class="lightbox-count" id="lightboxCount"></span>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+    <div class="lightbox-stage">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">›</button>
+</div>
+
+<script src="js/neesha.js?v=2"></script>
+</body>
+</html>
