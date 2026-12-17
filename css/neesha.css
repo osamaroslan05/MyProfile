@@ -1274,3 +1274,15 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
     }
     .heart-float { display: none; }
 }
+/* ==========================================
+   Gentle polish (Dec 2026)
+   ========================================== */
+img { -webkit-user-drag: none; }
+.polaroid-photo img { background: #fff6d8; }
+.btn, .nav-item, .nav-back, .music-btn, .music-side, .music-mini { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #e0a800; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .heart-float { display: none; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,435 +1,147 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // ----------------------------------------------------
-    // 1. Initialize Lenis Smooth Scroll (single instance)
-    // ----------------------------------------------------
-    const lenis = new Lenis({
-        lerp: 0.08,
-        smoothWheel: true,
-    });
+/* Osama Roslan — career site. No third-party scripts. */
+(function () {
+    'use strict';
 
-    gsap.registerPlugin(ScrollTrigger);
+    // ---------- Nav: border on scroll ----------
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-    gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
+    // ---------- Mobile menu ----------
+    var toggle = document.getElementById('navToggle');
+    var menu = document.getElementById('mobileMenu');
+    function setMenu(open) {
+        menu.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.body.style.overflow = open ? 'hidden' : '';
+    }
+    toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
-    lenis.on('scroll', ScrollTrigger.update);
-
-    // ----------------------------------------------------
-    // 2. Navigation Blur & Mobile Menu
-    // ----------------------------------------------------
-    const navbar = document.getElementById("navbar");
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-            navbar.style.background = "rgba(10, 10, 10, 0.9)";
-            navbar.style.boxShadow = "0 10px 30px rgba(0,0,0,0.5)";
-        } else {
-            navbar.style.background = "rgba(10, 10, 10, 0.75)";
-            navbar.style.boxShadow = "none";
-        }
-    });
-
-    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const mobileLinks = document.querySelectorAll(".mobile-link");
-
-    if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("open");
-            document.body.style.overflow = mobileMenu.classList.contains("open") ? "hidden" : "";
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener("click", () => {
-                mobileMenu.classList.remove("open");
-                document.body.style.overflow = "";
+    // ---------- Active section in nav ----------
+    var links = document.querySelectorAll('.nav-links a[href^="#"]');
+    if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
             });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        ['about', 'experience', 'projects', 'credentials', 'life', 'contact'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) spy.observe(el);
         });
     }
 
-    // ----------------------------------------------------
-    // 2b. Smooth anchor scrolling (via Lenis)
-    // ----------------------------------------------------
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (!targetId || targetId === '#') return;
-
-            const targetElement = document.querySelector(targetId);
-            if (!targetElement) return;
-
-            e.preventDefault();
-            lenis.scrollTo(targetElement, { offset: -70, duration: 1.4 });
-
-            if (mobileMenu && mobileMenu.classList.contains("open")) {
-                mobileMenu.classList.remove("open");
-                document.body.style.overflow = "";
-            }
+    // ---------- Reveal on scroll ----------
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach(function (el, i) {
+            // small stagger for items that share a row
+            el.style.transitionDelay = (i % 4) * 60 + 'ms';
+            io.observe(el);
         });
-    });
-
-    // ----------------------------------------------------
-    // 3. GSAP Animations & ScrollTrigger
-    // ----------------------------------------------------
-    const heroWords = document.querySelectorAll(".hero-word, .hero-tagline, .hero-actions");
-    if (heroWords.length) {
-        gsap.fromTo(heroWords,
-            { y: 40, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: "power3.out",
-                delay: 0.2
-            }
-        );
+    } else {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
     }
 
-    const sections = document.querySelectorAll(".section");
-    sections.forEach(section => {
-        const targets = section.querySelectorAll(
-            ".section-header, .about-text-content, .about-image-wrapper, .timeline-card, " +
-            ".project-card, .edu-card, .cert-card, .family-message-card, .gallery-item, .contact-form"
-        );
-        if (!targets.length) return;
-
-        gsap.fromTo(targets,
-            { y: 60, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                duration: 0.9,
-                stagger: 0.15,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: section,
-                    start: "top 80%",
-                    toggleActions: "play none none none"
-                }
-            }
-        );
-    });
-
-    // ----------------------------------------------------
-    // 4. Floating Hearts Generator for Family Section
-    // ----------------------------------------------------
-    const heartsContainer = document.getElementById("floatingHearts");
-    if (heartsContainer) {
-        const heartSymbols = ["❤️", "✨", "💖", "💫", "🤍"];
-        for (let i = 0; i < 15; i++) {
-            const span = document.createElement("span");
-            span.className = "heart-particle";
-            span.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-            span.style.left = `${Math.random() * 100}%`;
-            span.style.animationDuration = `${6 + Math.random() * 6}s`;
-            span.style.animationDelay = `${Math.random() * 5}s`;
-            heartsContainer.appendChild(span);
-        }
-    }
-
-    // ----------------------------------------------------
-    // 5. Contact Form Submission (JSON POST to backend)
-    // ----------------------------------------------------
-    const contactForm = document.getElementById("contactForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const formSuccess = document.getElementById("formSuccess");
-    const formError = document.getElementById("formError");
-
-    if (contactForm) {
-        contactForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-
-            submitBtn.textContent = "Sending...";
-            submitBtn.disabled = true;
-            formSuccess.classList.add("hidden");
-            formError.classList.add("hidden");
-
-            const formData = new FormData(contactForm);
-            const payload = {
-                name: formData.get("name"),
-                email: formData.get("email"),
-                message: formData.get("message")
-            };
-
-            try {
-                const response = await fetch(contactForm.action, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                if (response.ok) {
-                    formSuccess.classList.remove("hidden");
-                    contactForm.reset();
-                } else {
-                    formError.classList.remove("hidden");
-                }
-            } catch (error) {
-                console.error("Form submission error:", error);
-                formError.classList.remove("hidden");
-            } finally {
-                submitBtn.textContent = "Send Message";
-                submitBtn.disabled = false;
-            }
-        });
-    }
-
-        /* =========================================================
-       5b. IMAGE LIGHTBOX
-       ========================================================= */
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxCaption = document.getElementById('lightboxCaption');
-    const lightboxClose = document.getElementById('lightboxClose');
-
-    function openLightbox(src, alt, caption) {
-        lightboxImg.src = src;
-        lightboxImg.alt = alt || '';
-        lightboxCaption.textContent = caption || '';
-        lightbox.classList.add('open');
-        lightbox.setAttribute('aria-hidden', 'false');
+    // ---------- Certificate modal ----------
+    var modal = document.getElementById('certModal');
+    var modalImg = document.getElementById('certImg');
+    var closeBtn = document.getElementById('certClose');
+    var lastFocus = null;
+    function openModal(src, alt) {
+        lastFocus = document.activeElement;
+        modalImg.src = src;
+        modalImg.alt = alt || '';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        closeBtn.focus();
     }
-
-    function closeLightbox() {
-        lightbox.classList.remove('open');
-        lightbox.setAttribute('aria-hidden', 'true');
+    function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        // small delay so the fade-out finishes before we clear src
-        setTimeout(function () {
-            if (!lightbox.classList.contains('open')) {
-                lightboxImg.src = '';
-                lightboxCaption.textContent = '';
-            }
-        }, 350);
+        if (lastFocus) lastFocus.focus();
     }
-
-    // ---- Attach click to each polaroid ----
-    document.querySelectorAll('.polaroid').forEach(function (card) {
-        const img = card.querySelector('.polaroid-photo img');
-        const captionEl = card.querySelector('.polaroid-caption');
-        if (!img) return;
-
-        card.addEventListener('click', function (e) {
-            // don't hijack clicks on the caption's link (if any)
-            e.preventDefault();
-            openLightbox(
-                img.currentSrc || img.src,
-                img.alt,
-                captionEl ? captionEl.textContent.trim() : ''
-            );
-        });
-
-        // Keyboard accessibility
-        card.setAttribute('tabindex', '0');
-        card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', 'Enlarge photo');
-        card.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openLightbox(
-                    img.currentSrc || img.src,
-                    img.alt,
-                    captionEl ? captionEl.textContent.trim() : ''
-                );
-            }
-        });
+    document.querySelectorAll('[data-cert]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openModal(btn.dataset.cert, btn.dataset.alt); });
     });
-
-    // ---- Also make the hero photo enlarge on click ----
-    const heroPhoto = document.querySelector('.hero-photo img');
-    if (heroPhoto) {
-        heroPhoto.parentElement.style.cursor = 'zoom-in';
-        heroPhoto.parentElement.addEventListener('click', function () {
-            openLightbox(heroPhoto.currentSrc || heroPhoto.src, heroPhoto.alt, 'Nur Khaizatul Neesha 💛');
-            //         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-            //         ⬆️ THIS is the line you're asking about — it lives here
-        });
-    }
-
-    // ---- Close handlers ----
-    if (lightboxClose) {
-        lightboxClose.addEventListener('click', function (e) {
-            e.stopPropagation();
-            closeLightbox();
-        });
-    }
-
-    // Click on backdrop (not the image) to close
-    if (lightbox) {
-        lightbox.addEventListener('click', function (e) {
-            if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) {
-                closeLightbox();
-            }
-        });
-    }
-
-    // Escape to close
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
-            closeLightbox();
+        if (e.key === 'Escape') {
+            if (modal.classList.contains('open')) closeModal();
+            if (menu.classList.contains('open')) setMenu(false);
         }
     });
 
-    // ----------------------------------------------------
-    // 6. Dynamic Footer Year
-    // ----------------------------------------------------
-    const yearSpan = document.getElementById("currentYear");
-    if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-    }
+    // ---------- Footer year ----------
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
 
-    // ----------------------------------------------------
-    // 7. ENVELOPE OPENING ANIMATION (family-2 → neesha.html)
-    // ----------------------------------------------------
-    const neeshaLink = document.getElementById('neeshaLink');
-    const envelopeOverlay = document.getElementById('envelopeOverlay');
-    const envelopeHearts = document.getElementById('envelopeHearts');
-    const envelopeText = document.getElementById('envelopeText');
+    // ---------- Envelope animation → neesha.html ----------
+    var link = document.getElementById('neeshaLink');
+    var overlay = document.getElementById('envelopeOverlay');
+    var hearts = document.getElementById('envelopeHearts');
+    var text = document.getElementById('envelopeText');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (neeshaLink && envelopeOverlay) {
-        neeshaLink.addEventListener('click', function (e) {
+    if (link && overlay && !reduceMotion) {
+        var going = false;
+        link.addEventListener('click', function (e) {
+            // let Cmd/Ctrl-click open in a new tab normally
+            if (going || e.metaKey || e.ctrlKey || e.shiftKey) return;
             e.preventDefault();
+            going = true;
+            var target = link.getAttribute('href');
 
-            // Freeze page scroll
             document.body.style.overflow = 'hidden';
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
+            void overlay.offsetWidth;
+            setTimeout(function () { overlay.classList.add('animate'); }, 300);
 
-            // Show overlay
-            envelopeOverlay.classList.add('active');
-            envelopeOverlay.setAttribute('aria-hidden', 'false');
-
-            // Start the sequence (flap opens, letter slides out)
-            setTimeout(function () {
-                envelopeOverlay.classList.add('animate');
-            }, 300);
-
-            // Spawn bursting hearts
-            const heartGlyphs = ['💛', '🌻', '💖', '✨', '🤍', '💫'];
-            const heartCount = window.innerWidth < 520 ? 14 : 22;
-
-            for (let i = 0; i < heartCount; i++) {
-                const heart = document.createElement('span');
-                heart.className = 'envelope-heart';
-                heart.textContent = heartGlyphs[Math.floor(Math.random() * heartGlyphs.length)];
-
-                // Random direction & distance
-                const angle = (Math.PI * 2 * i) / heartCount + (Math.random() * 0.4 - 0.2);
-                const distance = 120 + Math.random() * 180;
-                const dx = Math.cos(angle) * distance;
-                const dy = Math.sin(angle) * distance - 60; // bias upward
-                const rot = (Math.random() * 540 - 270) + 'deg';
-
-                heart.style.setProperty('--dx', dx + 'px');
-                heart.style.setProperty('--dy', dy + 'px');
-                heart.style.setProperty('--rot', rot);
-                heart.style.animationDelay = (Math.random() * 0.4) + 's';
-                heart.style.fontSize = (14 + Math.random() * 18) + 'px';
-
-                envelopeHearts.appendChild(heart);
-
-                setTimeout(function () { heart.remove(); }, 2200);
-            }
-
-            // Update text partway through
-            setTimeout(function () {
-                if (envelopeText) envelopeText.textContent = 'Taking you there… 💛';
-            }, 1400);
-
-            // Redirect once the animation finishes (~2.6s total)
-            setTimeout(function () {
-                window.location.href = 'neesha.html';
-            }, 2600);
-        });
-    }
-        // ----------------------------------------------------
-    // 7. ENVELOPE OPENING ANIMATION (family-2 → neesha.html)
-    // Self-contained — runs regardless of other scripts
-    // ----------------------------------------------------
-    (function initEnvelopeAnimation() {
-        const neeshaLink = document.getElementById('neeshaLink');
-        const envelopeOverlay = document.getElementById('envelopeOverlay');
-        const envelopeHearts = document.getElementById('envelopeHearts');
-        const envelopeText = document.getElementById('envelopeText');
-
-        console.log('[Envelope] link:', !!neeshaLink, '| overlay:', !!envelopeOverlay);
-
-        if (!neeshaLink || !envelopeOverlay) {
-            console.warn('[Envelope] Missing elements — animation disabled.');
-            return;
-        }
-
-        let navigating = false;
-
-        neeshaLink.addEventListener('click', function (e) {
-            if (navigating) return;
-            e.preventDefault();
-            navigating = true;
-
-            console.log('[Envelope] Starting animation…');
-
-            // Freeze page scroll
-            document.body.style.overflow = 'hidden';
-
-            // Show overlay
-            envelopeOverlay.classList.add('active');
-            envelopeOverlay.setAttribute('aria-hidden', 'false');
-
-            // Force reflow so the CSS transition triggers reliably
-            void envelopeOverlay.offsetWidth;
-
-            // Open the flap after a tiny delay
-            setTimeout(function () {
-                envelopeOverlay.classList.add('animate');
-            }, 300);
-
-            // Burst hearts
-            if (envelopeHearts) {
-                const heartGlyphs = ['💛', '🌻', '💖', '✨', '🤍', '💫'];
-                const heartCount = window.innerWidth < 520 ? 14 : 22;
-
-                for (let i = 0; i < heartCount; i++) {
-                    const heart = document.createElement('span');
-                    heart.className = 'envelope-heart';
-                    heart.textContent = heartGlyphs[Math.floor(Math.random() * heartGlyphs.length)];
-
-                    const angle = (Math.PI * 2 * i) / heartCount + (Math.random() * 0.4 - 0.2);
-                    const distance = 120 + Math.random() * 180;
-                    const dx = Math.cos(angle) * distance;
-                    const dy = Math.sin(angle) * distance - 60;
-                    const rot = (Math.random() * 540 - 270) + 'deg';
-
-                    heart.style.setProperty('--dx', dx + 'px');
-                    heart.style.setProperty('--dy', dy + 'px');
-                    heart.style.setProperty('--rot', rot);
-                    heart.style.animationDelay = (Math.random() * 0.4) + 's';
-                    heart.style.fontSize = (14 + Math.random() * 18) + 'px';
-
-                    envelopeHearts.appendChild(heart);
-                    setTimeout(function () { heart.remove(); }, 2200);
+            if (hearts) {
+                var glyphs = ['💛', '🌻', '💖', '✨', '🤍', '💫'];
+                var count = window.innerWidth < 520 ? 14 : 22;
+                for (var i = 0; i < count; i++) {
+                    var h = document.createElement('span');
+                    h.className = 'envelope-heart';
+                    h.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                    var angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+                    var dist = 120 + Math.random() * 180;
+                    h.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+                    h.style.setProperty('--dy', Math.sin(angle) * dist - 60 + 'px');
+                    h.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+                    h.style.animationDelay = (Math.random() * 0.4) + 's';
+                    h.style.fontSize = (14 + Math.random() * 18) + 'px';
+                    hearts.appendChild(h);
+                    (function (node) { setTimeout(function () { node.remove(); }, 2200); })(h);
                 }
             }
 
-            // Update text partway through
-            setTimeout(function () {
-                if (envelopeText) envelopeText.textContent = 'Taking you there… 💛';
-            }, 1400);
-
-            // Redirect once the animation finishes
-            setTimeout(function () {
-                window.location.href = 'neesha.html';
-            }, 2600);
-
-            // Failsafe: if the redirect somehow doesn't fire, force it
-            setTimeout(function () {
-                if (window.location.pathname.indexOf('neesha.html') === -1) {
-                    window.location.href = 'neesha.html';
-                }
-            }, 4500);
+            setTimeout(function () { if (text) text.textContent = 'Taking you there… 💛'; }, 1400);
+            setTimeout(function () { window.location.href = target; }, 2600);
         });
-    })();
-});
+
+        // If the user comes back with the browser Back button, reset the overlay
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) {
+                going = false;
+                overlay.classList.remove('active', 'animate');
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                if (text) text.textContent = 'Opening a little surprise…';
+            }
+        });
+    }
+})();
